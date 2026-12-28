@@ -30,14 +30,13 @@ h1, h2, h3 {
 .hero {
   min-height: 100vh;
   min-height: 100dvh;
-  /* Ajuste o "center" para "center 30%" se quiser mostrar mais a parte de cima da casa */
   background: url('fotos/capa.jpg') center 30% / cover no-repeat;
   position: relative;
   display: flex;
 }
 
 .hero-overlay {
-  position: relative; /* Mudou de absolute para relative para empurrar o conteúdo se faltar espaço */
+  position: relative;
   width: 100%;
   background: linear-gradient(
     to bottom,
@@ -110,7 +109,6 @@ h1, h2, h3 {
   position: relative;
 }
 
-/* Linha rústica abaixo dos títulos */
 h2 {
   font-size: 2rem;
   color: var(--marrom);
@@ -166,7 +164,7 @@ h2::after {
   letter-spacing: 1px;
 }
 
-/* GALERIA */
+/* GALERIA DE FOTOS */
 .galeria {
   padding: 70px 20px;
   text-align: center;
@@ -200,7 +198,7 @@ h2::after {
 
 .foto-item:active img { transform: scale(1.05); }
 
-/* SEÇÕES DE LISTAS (Acomodações, Regras, etc) */
+/* SEÇÕES DE LISTAS */
 .secao-dupla {
   padding: 60px 20px;
   text-align: center;
@@ -364,7 +362,7 @@ footer {
 .lightbox .prev { left: 15px; }
 .lightbox .next { right: 15px; }
 
-/* RESPONSIVO */
+/* RESPONSIVO GERAL */
 @media (min-width: 600px) {
   .grid-fotos { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
   .info-cards { grid-template-columns: repeat(4, 1fr); }
@@ -375,7 +373,7 @@ footer {
 .galeria-videos {
   padding: 70px 20px;
   text-align: center;
-  background-color: #efe5d8; /* mesmo fundo suave da galeria de fotos */
+  background-color: #efe5d8;
 }
 
 .grid-videos {
@@ -404,7 +402,6 @@ footer {
   display: block;
 }
 
-/* Ícone de play sobre o vídeo */
 .video-item::after {
   content: "▶";
   position: absolute;
@@ -413,14 +410,14 @@ footer {
   transform: translate(-50%, -50%);
   width: 55px;
   height: 55px;
-  background: rgba(192, 108, 66, 0.9); /* terracota */
+  background: rgba(192, 108, 66, 0.9);
   color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  padding-left: 4px; /* centralizar o triângulo */
+  padding-left: 4px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   transition: opacity 0.3s;
   pointer-events: none;
@@ -433,6 +430,7 @@ footer {
 .video-item video::-webkit-media-controls {
   display: none;
 }
+
 /* SEÇÃO LOCALIZAÇÃO + VÍDEO */
 .localizacao {
   padding: 70px 20px;
@@ -442,7 +440,7 @@ footer {
 
 .localizacao-conteudo {
   display: flex;
-  flex-direction: column; /* No celular, um embaixo do outro */
+  flex-direction: column;
   gap: 30px;
   max-width: 1000px;
   margin: 30px auto 0;
@@ -482,7 +480,14 @@ footer {
 .botoes-mapa {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
+}
+
+.opcao-mapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .btn-mapa {
@@ -498,19 +503,31 @@ footer {
   transition: transform 0.2s;
   color: #fff;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
 }
 
 .btn-mapa:active { transform: scale(0.97); }
 
 .btn-google {
-  background-color: #4285F4; /* Azul Google Maps */
+  background-color: #4285F4;
   border: 2px solid #6ba4ff;
 }
 
 .btn-waze {
-  background-color: #33ccff; /* Azul Waze */
-  color: #1a1a1a; /* Texto escuro para dar contraste */
+  background-color: #33ccff;
+  color: #1a1a1a;
   border: 2px solid #7ce0ff;
+}
+
+.legenda-mapa {
+  font-size: 0.8rem;
+  color: #6b5b4f;
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 280px;
 }
 
 .dica-mapa {
@@ -519,7 +536,7 @@ footer {
   margin-top: 15px;
 }
 
-/* No computador/tablet: lado a lado */
+/* No computador/tablet: localização lado a lado */
 @media (min-width: 768px) {
   .localizacao-conteudo {
     flex-direction: row;
@@ -537,8 +554,10 @@ footer {
   .botoes-mapa {
     flex-direction: row;
     justify-content: center;
+    gap: 25px;
   }
-  .btn-mapa {
+  .opcao-mapa {
     flex: 1;
+    max-width: 240px;
   }
 }
