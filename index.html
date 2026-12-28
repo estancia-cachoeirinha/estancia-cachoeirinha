@@ -75,26 +75,28 @@
       <!-- Lado do Mapa / Botões -->
       <div class="info-local">
         <p class="endereco-texto">
-          Venha nos visitar! Clique em um dos botões abaixo para abrir a rota diretamente no seu aplicativo de navegação.
+          Venha nos visitar! Escolha o aplicativo de sua preferência para traçar a rota até a Estância Cachoeirinha.
         </p>
 
         <div class="botoes-mapa">
-          <!-- Link direto do Google Maps que você enviou -->
-          <a href="https://maps.app.goo.gl/LrijFxq6rPHfW81K8?g_st=aw" 
-             target="_blank" rel="noopener" class="btn-mapa btn-google">
-            📍 Abrir no Google Maps
-          </a>
+          <!-- Botão Google Maps -->
+          <div class="opcao-mapa">
+            <a href="https://maps.app.goo.gl/LrijFxq6rPHfW81K8?g_st=aw" 
+               target="_blank" rel="noopener" class="btn-mapa btn-google">
+              📍 Abrir no Google Maps
+            </a>
+            <span class="legenda-mapa">Ver rota planejada (recomendado)</span>
+          </div>
 
-          <!-- Link do Waze usando as coordenadas do local -->
-          <a href="https://waze.com/ul?ll=-18.3067809391523,-49.626543774167715&navigate=yes" 
-             target="_blank" rel="noopener" class="btn-mapa btn-waze">
-            🚗 Abrir no Waze
-          </a>
-        </div>
-        <p class="dica-mapa">* Toque em um dos botões acima para traçar a rota.</p>
-      </div>
-
-    </div>
+          <!-- Botão Waze (com as coordenadas que você pegou) -->
+          <div class="opcao-mapa">
+            <a href="https://waze.com/ul?ll=-18.3067809391523,-49.626543774167715&navigate=yes" 
+               target="_blank" rel="noopener" class="btn-mapa btn-waze">
+              🚗 Abrir no Waze
+            </a>
+            <span class="legenda-mapa">Navegação rápida (Waze recalcula automaticamente a rota)</span>
+          </div>
+        
   </section>
   <!-- ACOMODAÇÕES -->
   <section class="secao-dupla">
